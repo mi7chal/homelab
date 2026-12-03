@@ -35,7 +35,7 @@ spec:
               pullPolicy: Always
             env:
               - name: VPN_SERVICE_PROVIDER
-                value: windscribe
+                value: airvpn
               - name: VPN_TYPE
                 value: wireguard
               - name: WIREGUARD_PRIVATE_KEY
@@ -53,10 +53,10 @@ spec:
                   secretKeyRef:
                     name: vpn-secret
                     key: WIREGUARD_ADDRESSES
-              - name: SERVER_CITIES
-                value: "Warsaw,Frankfurt"
+              - name: SERVER_COUNTRIES
+                value: "Germany,Netherlands"
               - name: FIREWALL_VPN_INPUT_PORTS
-                value: "10605,6881"
+                value: "60958"
               - name: FIREWALL_INPUT_PORTS
                 value: "8080,9696,8989,7878,8191,6767"
               - name: FIREWALL_OUTBOUND_SUBNETS
