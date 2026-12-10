@@ -261,7 +261,7 @@ spec:
                 memory: 256Mi
               limits:
                 cpu: 1000m
-                memory: 1024Mi
+                memory: 1536Mi
             probes:
               liveness:
                 enabled: true
