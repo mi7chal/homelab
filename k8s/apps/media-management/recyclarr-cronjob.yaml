@@ -16,7 +16,7 @@ spec:
           restartPolicy: OnFailure
           containers:
             - name: recyclarr
-              image: ghcr.io/recyclarr/recyclarr:8
+              image: ghcr.io/recyclarr/recyclarr:9
               command: ["recyclarr", "sync"]
               env:
                 - name: RECYCLARR_CONFIG_DIR
