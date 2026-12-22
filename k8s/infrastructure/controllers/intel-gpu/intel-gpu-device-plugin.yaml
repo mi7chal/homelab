@@ -25,7 +25,7 @@ spec:
     devicePlugin:
       image:
         repository: intel/intel-gpu-plugin
-        tag: "0.36.0"
+        tag: "0.37.3"
 
       resources:
         requests:
