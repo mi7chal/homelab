@@ -76,7 +76,7 @@ spec:
                   - NET_ADMIN
             resources:
               requests:
-                cpu: 50m
+                cpu: 25m
                 memory: 64Mi
               limits:
                 cpu: 250m
@@ -118,7 +118,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 200m
+                cpu: 100m
                 memory: 500Mi
               limits:
                 cpu: 1000m
@@ -152,7 +152,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 50m
+                cpu: 25m
                 memory: 128Mi
               limits:
                 cpu: 500m
@@ -187,7 +187,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 100m
+                cpu: 50m
                 memory: 256Mi
               limits:
                 cpu: 750m
@@ -222,7 +222,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 100m
+                cpu: 50m
                 memory: 256Mi
               limits:
                 cpu: 750m
@@ -257,7 +257,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 50m
+                cpu: 25m
                 memory: 256Mi
               limits:
                 cpu: 1000m
@@ -292,7 +292,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 50m
+                cpu: 25m
                 memory: 128Mi
               limits:
                 cpu: 500m
@@ -327,7 +327,7 @@ spec:
             dependsOn: gluetun
             resources:
               requests:
-                cpu: 100m
+                cpu: 50m
                 memory: 128Mi
               limits:
                 cpu: 1000m
