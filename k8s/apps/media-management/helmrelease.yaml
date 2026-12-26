@@ -58,7 +58,7 @@ spec:
               - name: FIREWALL_VPN_INPUT_PORTS
                 value: "60958"
               - name: FIREWALL_INPUT_PORTS
-                value: "8080,9696,8989,7878,8191,6767"
+                value: "8080,9696,8989,7878,8191,6767,6789"
               - name: FIREWALL_OUTBOUND_SUBNETS
                 value: "10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
               - name: DNS_ADDRESS
@@ -317,6 +317,39 @@ spec:
                   initialDelaySeconds: 15
                   periodSeconds: 20
 
+          nzbget:
+            image:
+              repository: ghcr.io/linuxserver/nzbget
+              tag: latest
+              pullPolicy: Always
+            env:
+              TZ: Europe/Warsaw
+            dependsOn: gluetun
+            resources:
+              requests:
+                cpu: 100m
+                memory: 128Mi
+              limits:
+                cpu: 1000m
+                memory: 1024Mi
+            probes:
+              liveness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 6789
+                  initialDelaySeconds: 15
+                  periodSeconds: 20
+              readiness:
+                enabled: true
+                custom: true
+                spec:
+                  tcpSocket:
+                    port: 6789
+                  initialDelaySeconds: 15
+                  periodSeconds: 20
+
     service:
       main:
         controller: main
@@ -333,6 +366,8 @@ spec:
             port: 8191
           bazarr:
             port: 6767
+          nzbget:
+            port: 6789
 
     ingress:
       main:
@@ -373,6 +408,12 @@ spec:
                 service:
                   identifier: main
                   port: bazarr
+          - host: nzbget.${SECRET_DOMAIN}
+            paths:
+              - path: /
+                service:
+                  identifier: main
+                  port: nzbget
 
     persistence:
       config:
@@ -394,6 +435,9 @@ spec:
             bazarr:
               - path: /config
                 subPath: bazarr
+            nzbget:
+              - path: /config
+                subPath: nzbget
 
       media:
         existingClaim: media-data-pvc
@@ -406,4 +450,6 @@ spec:
             radarr:
               - path: /media
             bazarr:
+              - path: /media
+            nzbget:
               - path: /media
